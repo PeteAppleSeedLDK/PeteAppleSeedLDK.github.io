@@ -4,606 +4,433 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#060A13">
-<title>Petronyx – App installieren</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#06182B">
+<title>GvB Apps – WhatsUp? und Tools für Mitglieder</title>
+<meta name="description" content="Der App-Bereich des GvB Instituts: WhatsUp? öffnen und Vereins-Tools als Android-App herunterladen.">
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#060A13; --panel:#0D1424; --panel-2:#121C32; --line:#1E2B47; --line-2:#2A3A5C;
-  --text:#E7EDFA; --muted:#8C9AB8;
-  --c1:#34E0B4; --c2:#4FA8FF; --c3:#8E7CFF;
-  --grad:linear-gradient(135deg,var(--c1),var(--c2) 55%,var(--c3));
-  --head:'Chakra Petch','Segoe UI',system-ui,sans-serif;
-  --body:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,sans-serif;
-  --p:0;
+  --bg:#06182B; --panel:#0C2641; --panel2:#11304F; --line:#1B4468; --line2:#265a86;
+  --text:#EEF4FA; --muted:#90AAC4;
+  --y:#FFC914; --y2:#FFE07A; --navy:#0B3D66; --cream:#FFF4E6; --sky:#A9D6E8;
+  --head:'Sora','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth; scroll-padding-top:90px}
 body{
-  background:var(--bg); color:var(--text); font-family:var(--body); font-size:17px; line-height:1.65;
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:17px; line-height:1.6;
   -webkit-font-smoothing:antialiased; min-height:100vh; overflow-x:hidden;
 }
-/* feines Raster im Hintergrund, nur oben sichtbar */
 body::before{
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:
-    radial-gradient(900px 500px at 78% -5%, rgba(79,168,255,.16), transparent 70%),
-    radial-gradient(700px 420px at 5% 8%, rgba(142,124,255,.10), transparent 70%),
-    linear-gradient(rgba(120,160,255,.045) 1px, transparent 1px) 0 0/44px 44px,
-    linear-gradient(90deg, rgba(120,160,255,.045) 1px, transparent 1px) 0 0/44px 44px;
-  -webkit-mask-image:linear-gradient(#000 0, #000 520px, transparent 900px);
-          mask-image:linear-gradient(#000 0, #000 520px, transparent 900px);
+    radial-gradient(800px 520px at 85% -8%, rgba(255,201,20,.13), transparent 70%),
+    radial-gradient(900px 600px at -10% 10%, rgba(40,120,200,.22), transparent 70%),
+    radial-gradient(700px 500px at 50% 110%, rgba(40,120,200,.14), transparent 70%);
 }
-a{color:var(--c2)}
-:focus-visible{outline:2px solid var(--c2); outline-offset:3px; border-radius:10px}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--y); outline-offset:3px; border-radius:12px}
 .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
 
 /* ---------- Kopfleiste ---------- */
 .bar{
   position:sticky; top:14px; z-index:20; margin:14px auto 0; max-width:1072px; width:calc(100% - 32px);
-  display:flex; align-items:center; justify-content:space-between; gap:16px;
-  padding:9px 12px 9px 18px; border-radius:999px;
-  background:rgba(13,20,36,.72); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:8px 10px 8px 12px; border-radius:999px;
+  background:rgba(8,28,50,.78); border:1px solid var(--line);
   -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
 }
-.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
-.brand svg{width:30px; height:30px; flex:none}
-.brand b{font-family:var(--head); font-weight:600; letter-spacing:.16em; font-size:15px}
-.count{
-  display:flex; align-items:center; gap:10px; padding:5px 14px 5px 6px; border-radius:999px;
-  background:var(--panel-2); border:1px solid var(--line); font-size:14px; color:var(--muted); white-space:nowrap;
-}
-.ring{
-  width:26px; height:26px; border-radius:50%; flex:none; position:relative;
-  background:conic-gradient(var(--c1) calc(var(--p)*1%), var(--line-2) 0);
-}
-.ring::after{content:""; position:absolute; inset:4px; border-radius:50%; background:var(--panel-2)}
-.count strong{color:var(--text); font-weight:600}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+.brand img{width:40px; height:40px; border-radius:50%; display:block; background:#fff}
+.brand b{font-family:var(--head); font-weight:700; font-size:16px; letter-spacing:.01em; line-height:1.1}
+.brand small{display:block; font-family:var(--body); font-weight:400; font-size:12px; color:var(--muted); letter-spacing:.02em}
+.nav{display:flex; gap:4px}
+.nav a{padding:8px 16px; border-radius:999px; text-decoration:none; font-size:15px; font-weight:500; color:var(--muted); transition:background .15s,color .15s}
+.nav a:hover{background:var(--panel2); color:var(--text)}
 
-/* ---------- Hero ---------- */
-.hero{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding-top:72px; padding-bottom:64px}
-.hero h1{
-  font-family:var(--head); font-weight:600; font-size:clamp(2.5rem,5.6vw,4.5rem); line-height:1.02; letter-spacing:-.01em;
-  text-wrap:balance;
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 26px; border-radius:999px;
+  font:600 16px var(--body); text-decoration:none; cursor:pointer; border:1.5px solid transparent;
+  background:var(--y); color:#0A2236; transition:transform .16s ease, box-shadow .16s ease, background .16s;
+  box-shadow:0 10px 30px -12px rgba(255,201,20,.7);
 }
-.lead{margin-top:22px; font-size:1.18rem; color:var(--muted); max-width:36ch}
-.chips{list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin-top:30px}
-.chips li{
-  display:flex; align-items:center; gap:9px; padding:7px 15px; border-radius:999px; font-size:14.5px;
-  background:rgba(18,28,50,.8); border:1px solid var(--line); color:var(--text);
+.btn:hover{transform:translateY(-2px); background:var(--y2); box-shadow:0 16px 34px -12px rgba(255,201,20,.85)}
+.btn svg{width:18px; height:18px; flex:none}
+.btn.ghost{background:transparent; color:var(--text); border-color:var(--line2); box-shadow:none}
+.btn.ghost:hover{background:var(--panel2); transform:translateY(-2px)}
+.btn[aria-disabled="true"]{
+  background:transparent; color:var(--muted); border-color:var(--line); box-shadow:none; cursor:not-allowed; pointer-events:none;
 }
-.chips li::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--c1); box-shadow:0 0 10px var(--c1)}
-.cta{
-  display:inline-flex; align-items:center; gap:12px; margin-top:36px; padding:15px 28px; border-radius:999px;
-  background:var(--grad); color:#04101F; font-weight:600; font-size:16px; text-decoration:none; font-family:var(--body);
-  transition:transform .18s ease, box-shadow .18s ease; box-shadow:0 10px 34px -10px rgba(79,168,255,.6);
-}
-.cta:hover{transform:translateY(-2px); box-shadow:0 16px 40px -10px rgba(79,168,255,.75)}
-.cta svg{width:18px; height:18px}
 
-/* Radar – das eine auffällige Element */
-.radar-box{display:flex; justify-content:center}
-.radar{
-  position:relative; width:min(440px,78vw); aspect-ratio:1; border-radius:50%;
-  border:1px solid rgba(120,160,255,.35);
+/* ---------- Hero (WhatsUp?) ---------- */
+.hero{padding-top:44px; padding-bottom:30px}
+.feature{
+  position:relative; overflow:hidden; border-radius:40px; border:1px solid var(--line);
   background:
-    radial-gradient(circle closest-side, rgba(79,168,255,.20), transparent 70%),
-    repeating-radial-gradient(circle closest-side, transparent 0 calc(16.66% - 1px), rgba(120,160,255,.22) calc(16.66% - 1px) 16.66%);
-  box-shadow:0 0 90px -20px rgba(79,168,255,.45), inset 0 0 60px rgba(6,10,19,.6);
+    radial-gradient(520px 340px at 88% 40%, rgba(255,201,20,.16), transparent 70%),
+    linear-gradient(135deg, #0D2C4B 0%, #0A2038 60%, #08192E 100%);
+  display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center; padding:52px 52px 44px;
 }
-.radar::before{
-  content:""; position:absolute; inset:0; border-radius:50%;
-  background:
-    linear-gradient(rgba(120,160,255,.25),rgba(120,160,255,.25)) center/1px 100% no-repeat,
-    linear-gradient(rgba(120,160,255,.25),rgba(120,160,255,.25)) center/100% 1px no-repeat;
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 10px; border-radius:999px;
+  background:rgba(255,201,20,.12); border:1px solid rgba(255,201,20,.35); color:var(--y2); font-size:13.5px; font-weight:600; letter-spacing:.04em;
 }
-.sweep{
-  position:absolute; inset:0; border-radius:50%;
-  background:conic-gradient(from 0deg, transparent 0 240deg, rgba(52,224,180,.40) 359deg, rgba(52,224,180,.9) 360deg);
-  animation:spin 8s linear infinite;
+.eyebrow svg{width:15px; height:15px}
+.title-row{display:flex; align-items:center; gap:24px; margin-top:26px}
+.title-row img{width:128px; height:128px; border-radius:30px; flex:none; box-shadow:0 18px 50px -14px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06)}
+.title-row h1{font-family:var(--head); font-weight:800; font-size:clamp(2.4rem,5.4vw,3.8rem); line-height:1; letter-spacing:-.02em}
+.title-row p{margin-top:8px; color:var(--muted); font-size:1.05rem}
+.desc{margin-top:26px; max-width:48ch; font-size:1.1rem; color:#C8D9EA}
+.actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.facts-row{
+  display:flex; margin-top:34px; max-width:520px; border:1px solid var(--line); border-radius:22px; background:rgba(6,24,43,.45);
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-.blip{position:absolute; width:9px; height:9px; border-radius:50%; background:var(--c1); box-shadow:0 0 14px 2px rgba(52,224,180,.7); opacity:.8}
-.blip:nth-of-type(1){top:22%; left:68%}
-.blip:nth-of-type(2){top:66%; left:24%; background:var(--c2); box-shadow:0 0 14px 2px rgba(79,168,255,.7)}
-.blip:nth-of-type(3){top:74%; left:70%; width:6px; height:6px; background:var(--c3); box-shadow:0 0 12px 2px rgba(142,124,255,.7)}
+.facts-row div{flex:1; padding:12px 14px; text-align:center; border-left:1px solid var(--line)}
+.facts-row div:first-child{border-left:0}
+.facts-row small{display:block; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.facts-row b{display:block; margin-top:2px; font-family:var(--head); font-size:15px; font-weight:600}
+.tip{margin-top:22px; font-size:14.5px; color:var(--muted); max-width:56ch}
+.tip b{color:var(--cream); font-weight:600}
+
+/* Telefon */
+.phone-wrap{position:relative; display:flex; justify-content:center; align-items:center; min-height:420px}
+.ring{position:absolute; border-radius:50%; border:1px solid rgba(255,201,20,.25)}
+.ring.r1{width:340px; height:340px}
+.ring.r2{width:440px; height:440px; border-color:rgba(169,214,232,.14)}
 .phone{
-  position:absolute; left:50%; top:50%; width:25%; aspect-ratio:9/18.5; transform:translate(-50%,-50%);
-  border-radius:20px; background:linear-gradient(160deg,#16213A,#0A1020); border:1.5px solid rgba(120,170,255,.6);
-  display:grid; place-items:center; box-shadow:0 0 40px rgba(79,168,255,.35);
+  position:relative; width:218px; aspect-ratio:9/18.6; border-radius:38px; padding:9px;
+  background:#050d17; border:1.5px solid #27567f; box-shadow:0 40px 80px -20px rgba(0,0,0,.8), 0 0 70px -10px rgba(255,201,20,.28);
+  transform:rotate(5deg); animation:float 7s ease-in-out infinite;
 }
-.phone::before{content:""; position:absolute; top:6px; width:30%; height:4px; border-radius:4px; background:#2A3858}
-.phone i{display:block; width:46%; aspect-ratio:1; border-radius:28%; background:var(--grad)}
+.screen{
+  width:100%; height:100%; border-radius:30px; overflow:hidden; position:relative; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 38%, #165a93, #0A2F52 70%);
+}
+.screen::before{content:""; position:absolute; top:10px; width:64px; height:18px; border-radius:12px; background:#050d17}
+.screen img{width:70%; border-radius:24px; box-shadow:0 16px 40px -10px rgba(0,0,0,.6)}
+@keyframes float{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-12px)}}
 
-/* ---------- Hauptbereich ---------- */
-.layout{display:grid; grid-template-columns:270px 1fr; gap:36px; align-items:start; padding-bottom:40px}
-.rail{
-  position:sticky; top:96px; padding:18px; border-radius:28px; background:var(--panel); border:1px solid var(--line);
-}
-.rail h2{font-family:var(--head); font-weight:600; font-size:15px; letter-spacing:.04em; padding:2px 8px 12px; color:var(--muted)}
-.rail ol{list-style:none; display:flex; flex-direction:column; gap:4px}
-.rail a{
-  display:flex; align-items:center; gap:12px; padding:9px 12px 9px 9px; border-radius:999px; text-decoration:none;
-  color:var(--muted); font-size:15px; line-height:1.3; transition:background .15s, color .15s;
-}
-.rail a:hover{background:var(--panel-2); color:var(--text)}
-.rail a .d{
-  flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
-  font-family:var(--head); font-weight:600; font-size:13px; border:1.5px solid var(--line-2); color:var(--muted);
-}
-.rail a .t{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.rail a.on{background:var(--panel-2); color:var(--text)}
-.rail a.on .d{border-color:var(--c2); color:var(--text); box-shadow:0 0 0 3px rgba(79,168,255,.18)}
-.rail a.ok .d{background:var(--c1); border-color:var(--c1); color:#04101F; font-size:0}
-.rail a.ok .d::after{content:""; width:5px; height:10px; border:solid #04101F; border-width:0 2.2px 2.2px 0; transform:rotate(45deg) translate(-1px,-1px)}
-.bar-track{margin:16px 8px 4px; height:6px; border-radius:6px; background:var(--line)}
-.bar-track i{display:block; height:100%; width:calc(var(--p)*1%); border-radius:6px; background:var(--grad); transition:width .4s ease}
+/* ---------- Abschnitte ---------- */
+section.block{padding-top:62px}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:26px}
+.sec-head h2{font-family:var(--head); font-weight:700; font-size:clamp(1.6rem,3.2vw,2.1rem); letter-spacing:-.01em; line-height:1.15}
+.sec-head p{color:var(--muted); margin-top:6px; max-width:52ch}
 
-.steps{display:flex; flex-direction:column; gap:22px; min-width:0}
-.card{background:var(--panel); border:1px solid var(--line); border-radius:32px; padding:34px 36px}
-.intro{color:var(--muted)}
-.step-head{display:flex; align-items:center; gap:18px; margin-bottom:18px}
-.num{
-  flex:none; width:50px; height:50px; border-radius:50%; display:grid; place-items:center; position:relative;
-  font-family:var(--head); font-weight:700; font-size:20px; background:var(--panel); z-index:0;
+/* App-Karten */
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+.app{
+  display:flex; flex-direction:column; padding:26px; border-radius:30px; background:var(--panel); border:1px solid var(--line);
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.num::before{content:""; position:absolute; inset:0; border-radius:50%; padding:2px; background:var(--grad); z-index:-1;
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)}
-.step h2{font-family:var(--head); font-weight:600; font-size:clamp(1.4rem,2.6vw,1.85rem); line-height:1.2}
-.step.is-done{border-color:rgba(52,224,180,.35)}
-.step.is-done .num{background:var(--c1); color:#04101F}
+.app:hover{transform:translateY(-4px); border-color:var(--line2); box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.app-top{display:flex; align-items:center; gap:16px}
+.ico{width:76px; height:76px; flex:none; border-radius:21px; overflow:hidden; box-shadow:0 10px 26px -10px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06)}
+.ico svg,.ico img{display:block; width:100%; height:100%}
+.ico.img{overflow:visible; border-radius:0; box-shadow:none}
+.ico.img img{object-fit:contain; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.app h3{font-family:var(--head); font-weight:700; font-size:1.25rem; line-height:1.2}
+.app .dev{font-size:14px; color:var(--muted); margin-top:2px}
+.chips{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.chips li{padding:4px 12px; border-radius:999px; font-size:13px; font-weight:500; background:var(--panel2); border:1px solid var(--line); color:#C8D9EA}
+.app p.text{margin-top:16px; color:#C8D9EA; font-size:16px; flex:1}
+.app .meta{margin-top:18px; font-size:13.5px; color:var(--muted); min-height:1.5em}
+.app .btn{margin-top:14px; width:100%}
 
-/* Inhalt (kommt aus deiner Anleitung) */
-.body>*+*{margin-top:16px}
-.body h3{font-family:var(--head); font-weight:600; font-size:1.2rem; margin-top:26px}
-.body p, .body li{max-width:68ch}
-.body ul,.body ol{padding-left:0; list-style:none; display:flex; flex-direction:column; gap:8px}
-.body ul li{position:relative; padding-left:26px}
-.body ul li::before{content:""; position:absolute; left:4px; top:.7em; width:8px; height:8px; border-radius:50%; background:var(--grad)}
-.body ol{counter-reset:n}
-.body ol li{position:relative; padding-left:38px; counter-increment:n}
-.body ol li::before{
-  content:counter(n); position:absolute; left:0; top:.15em; width:26px; height:26px; border-radius:50%;
-  display:grid; place-items:center; font-size:13px; font-weight:600; background:var(--panel-2); border:1px solid var(--line-2)
+/* Installation */
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; counter-reset:s}
+.step{position:relative; padding:26px 26px 26px; border-radius:28px; background:var(--panel); border:1px solid var(--line); counter-increment:s}
+.step::before{
+  content:counter(s); display:grid; place-items:center; width:42px; height:42px; border-radius:50%; margin-bottom:14px;
+  background:var(--y); color:#0A2236; font-family:var(--head); font-weight:700; font-size:18px;
 }
-.body strong,.body b{font-weight:600; color:#fff}
-.body code,.body kbd{
-  font-family:ui-monospace,'SF Mono','Cascadia Code',Consolas,monospace; font-size:.88em; padding:2px 9px; border-radius:999px;
-  background:var(--panel-2); border:1px solid var(--line-2); color:#BFE3FF; white-space:nowrap
+.step h3{font-family:var(--head); font-weight:600; font-size:1.1rem; margin-bottom:6px}
+.step p{color:#C8D9EA; font-size:15.5px}
+.note{
+  margin-top:20px; display:flex; gap:16px; align-items:flex-start; padding:20px 24px; border-radius:26px;
+  background:rgba(169,214,232,.07); border:1px solid rgba(169,214,232,.25); color:#D5E6F3; font-size:15.5px;
 }
-.body blockquote{
-  position:relative; padding:16px 22px 16px 58px; border-radius:22px; background:rgba(79,168,255,.08);
-  border:1px solid rgba(79,168,255,.28); color:#CFE2FF; max-width:68ch;
-}
-.body blockquote::before{
-  content:"i"; position:absolute; left:18px; top:16px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
-  font-family:var(--head); font-weight:700; font-size:15px; background:var(--c2); color:#04101F
-}
-.body blockquote p{margin:0}
-.body table{border-collapse:separate; border-spacing:0; width:100%; border:1px solid var(--line-2); border-radius:18px; overflow:hidden; font-size:15px}
-.body th,.body td{padding:10px 16px; text-align:left; border-bottom:1px solid var(--line)}
-.body th{background:var(--panel-2); font-weight:600}
-.body tr:last-child td{border-bottom:0}
-.body a{text-underline-offset:3px}
+.note i{flex:none; width:30px; height:30px; border-radius:50%; background:var(--sky); color:#0A2236; display:grid; place-items:center; font:700 16px var(--head); font-style:normal}
 
-.shots{display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start}
-.shot{
-  margin:0; padding:10px; border-radius:26px; background:var(--panel-2); border:1px solid var(--line-2); width:fit-content; max-width:100%;
-}
-.shot img{display:block; max-width:100%; max-height:520px; width:auto; height:auto; border-radius:17px; cursor:zoom-in}
-.shots .shot img{max-height:440px}
+footer{margin-top:70px; padding:34px 0 52px; color:var(--muted); font-size:14px}
+footer .wrap{border-top:1px solid var(--line); padding-top:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px}
+footer img{width:30px; height:30px; border-radius:50%; vertical-align:middle; margin-right:10px; background:#fff}
 
-.foot-step{margin-top:26px; display:flex}
-.done{
-  display:inline-flex; align-items:center; gap:10px; padding:9px 20px 9px 10px; border-radius:999px; cursor:pointer;
-  font:500 15px var(--body); color:var(--muted); background:transparent; border:1px solid var(--line-2); transition:all .15s;
-}
-.done:hover{color:var(--text); border-color:var(--c2)}
-.done .box{width:22px; height:22px; border-radius:50%; border:1.5px solid var(--line-2); display:grid; place-items:center}
-.done[aria-pressed="true"]{color:var(--c1); border-color:rgba(52,224,180,.5); background:rgba(52,224,180,.08)}
-.done[aria-pressed="true"] .box{background:var(--c1); border-color:var(--c1)}
-.done[aria-pressed="true"] .box::after{content:""; width:5px; height:10px; border:solid #04101F; border-width:0 2.2px 2.2px 0; transform:rotate(45deg) translate(-1px,-1px)}
-
-/* Abschluss + Fuß */
-.finish{
-  display:none; text-align:center; padding:38px 30px; border-radius:32px; border:1px solid rgba(52,224,180,.4);
-  background:linear-gradient(160deg,rgba(52,224,180,.12),rgba(79,168,255,.06));
-}
-.finish.show{display:block}
-.finish h2{font-family:var(--head); font-size:1.7rem; font-weight:600}
-.finish p{color:var(--muted); margin-top:6px}
-footer{padding:36px 0 56px; text-align:center; color:var(--muted); font-size:14px}
-footer .wrap{border-top:1px solid var(--line); padding-top:28px}
-
-/* Bildschirmfoto groß */
-dialog{
-  margin:auto; border:0; padding:12px; border-radius:30px; background:var(--panel-2); max-width:94vw; max-height:94vh;
-  box-shadow:0 30px 120px rgba(0,0,0,.7);
-}
-dialog::backdrop{background:rgba(4,7,14,.82); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
-dialog img{display:block; max-width:calc(94vw - 24px); max-height:calc(94vh - 24px); border-radius:20px; cursor:zoom-out}
-
-/* Mobil */
-.mprog{display:none}
 @media (max-width:900px){
   body{font-size:16.5px}
-  .hero{grid-template-columns:1fr; padding-top:44px; padding-bottom:40px; gap:30px}
-  .radar-box{order:-1}
-  .radar{width:min(300px,72vw)}
-  .layout{grid-template-columns:1fr}
-  .rail{display:none}
-  .card{padding:26px 22px; border-radius:26px}
-  .step-head{gap:14px}
-  .num{width:44px; height:44px; font-size:18px}
-  .mprog{display:block; position:fixed; left:0; top:0; height:3px; width:calc(var(--p)*1%); background:var(--grad); z-index:30; transition:width .4s}
+  .feature{grid-template-columns:1fr; padding:34px 24px 30px; border-radius:32px; gap:0}
+  .phone-wrap{order:-1; min-height:330px; margin-bottom:-10px}
+  .ring.r1{width:270px; height:270px} .ring.r2{width:350px; height:350px}
+  .phone{width:176px}
+  .title-row{gap:16px}
+  .title-row img{width:92px; height:92px; border-radius:23px}
+  .nav a{padding:8px 11px; font-size:14px}
+}
+@media (max-width:560px){
+  .nav a:nth-child(3){display:none}
+  .brand small{display:none}
+  .facts-row b{font-size:13.5px}
+  .actions .btn{width:100%}
+  .wrap{padding:0 16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .sweep{animation:none; opacity:.5}
+  .phone{animation:none}
   html{scroll-behavior:auto}
   *{transition:none!important}
-}
-@media print{
-  body::before,.bar,.rail,.radar-box,.cta,.foot-step,.mprog{display:none!important}
-  body{background:#fff; color:#000}
-  .card{background:#fff; border:1px solid #bbb; break-inside:avoid; color:#000}
-  .step h2,.body strong{color:#000}
 }
 </style>
 </head>
 <body>
-<div class="mprog" aria-hidden="true"></div>
 
 <!-- ====================== KOPFLEISTE ====================== -->
-<nav class="bar" aria-label="Seitenkopf">
-  <a class="brand" href="#top" aria-label="Petronyx – nach oben">
-    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34E0B4"/><stop offset=".55" stop-color="#4FA8FF"/><stop offset="1" stop-color="#8E7CFF"/></linearGradient></defs>
-      <g stroke="url(#lg)" stroke-width="1.8" stroke-linecap="round">
-        <circle cx="18" cy="22" r="4"/><circle cx="18" cy="22" r="8"/><circle cx="18" cy="22" r="12.5"/>
-        <path d="M18 7v30M3 22h30" opacity=".45"/>
-        <path d="M28 7a9 9 0 0 1 8 8M28 12a4 4 0 0 1 3.5 3.5" opacity=".9"/>
-      </g>
-    </svg>
-    <b>PETRONYX</b>
+<nav class="bar" aria-label="Hauptnavigation">
+  <a class="brand" href="#top">
+    <img src="bilder/gvb-logo.png" alt="GvB Institut – Logo">
+    <span><b>GvB Apps</b><small>Götz von Berlichingen</small></span>
   </a>
-  <div class="count" id="zaehler"><span class="ring"></span><span><strong id="zahl">0</strong> von <span id="gesamt">0</span> erledigt</span></div>
+  <div class="nav">
+    <a href="#whatsup">WhatsUp?</a>
+    <a href="#tools">Tools</a>
+    <a href="#installation">Installation</a>
+  </div>
 </nav>
 
 <main id="top">
-  <!-- ====================== HERO – hier Titel & Eckdaten anpassen ====================== -->
-  <section class="wrap hero">
-    <div>
-      <h1 id="titel">Deine App auf dem Smartphone installieren</h1>
-      <p class="lead" id="untertitel">Schritt für Schritt erklärt – mit Screenshots, in wenigen Minuten erledigt.</p>
-      <ul class="chips">
-        <!-- Eckdaten: einfach Zeilen ändern, löschen oder ergänzen -->
-        <li>ca. 5 Minuten</li>
-        <li>Android 10 oder neuer</li>
-        <li>Für Apple-Handys leider nicht verfügbar</li>
-      </ul>
-      <a class="cta" href="#schritt-1">
-        Anleitung starten
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M4.5 11 10 16.5 15.5 11"/></svg>
-      </a>
-    </div>
-    <div class="radar-box" aria-hidden="true">
-      <div class="radar">
-        <div class="sweep"></div>
-        <span class="blip"></span><span class="blip"></span><span class="blip"></span>
-        <div class="phone"><i></i></div>
+
+  <!-- ====================== HAUPT-APP: WhatsUp? ====================== -->
+  <section class="wrap hero" id="whatsup">
+    <div class="feature">
+      <div>
+        <span class="eyebrow">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>
+          App des Vereins
+        </span>
+
+        <div class="title-row">
+          <img src="bilder/whatsup-icon.png" alt="WhatsUp? – App-Symbol" width="128" height="128">
+          <div>
+            <h1>WhatsUp?</h1>
+            <p>Die Vereins-App des GvB Instituts</p>
+          </div>
+        </div>
+
+        <!-- Text hier nach Wunsch ändern -->
+        <p class="desc">Die Vereins-App für alle Mitglieder – direkt im Browser, ohne Installation und ohne Download. Einfach öffnen und loslegen.</p>
+
+        <div class="actions">
+          <a class="btn" id="whatsup-open" href="https://petronyx.synology.me/WhatsUp" target="_blank" rel="noopener">
+            WhatsUp? öffnen
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg>
+          </a>
+          <!-- Vorstellungsvideo: erscheint automatisch, sobald unten im Script bei WHATSUP.video ein YouTube-Link steht -->
+          <a class="btn ghost" id="whatsup-video" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11a.8.8 0 0 0 1.2.7l8.6-5.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5z"/></svg>
+            Vorstellungsvideo ansehen
+          </a>
+          <a class="btn ghost" id="whatsup-apk" href="#" aria-disabled="true">Android-App · bald verfügbar</a>
+        </div>
+
+        <div class="facts-row">
+          <div><small>Preis</small><b>Kostenlos</b></div>
+          <div><small>Läuft als</small><b>Web-App</b></div>
+          <div><small>Für</small><b>Mitglieder</b></div>
+        </div>
+
+        <p class="tip"><b>Tipp:</b> Im Browser-Menü <b>„Zum Startbildschirm hinzufügen“</b> wählen – dann startet WhatsUp? wie eine richtige App, auch auf dem iPhone.</p>
+      </div>
+
+      <div class="phone-wrap" aria-hidden="true">
+        <span class="ring r2"></span><span class="ring r1"></span>
+        <div class="phone"><div class="screen"><img src="bilder/whatsup-icon.png" alt=""></div></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap layout">
-    <aside class="rail" aria-label="Schritte">
-      <h2>Schritte</h2>
-      <ol id="rail"></ol>
-      <div class="bar-track" aria-hidden="true"><i></i></div>
-    </aside>
+  <!-- ====================== TOOLS (werden per Script aus der Liste unten gebaut) ====================== -->
+  <section class="wrap block" id="tools">
+    <div class="sec-head">
+      <div>
+        <h2>Tools für Mitglieder</h2>
+        <p>Kleine Helfer für den Alltag – als Android-App direkt zum Herunterladen.</p>
+      </div>
+    </div>
+    <div class="grid" id="tool-grid"></div>
+  </section>
 
-    <div class="steps" id="schritte"></div>
+  <!-- ====================== INSTALLATION ====================== -->
+  <section class="wrap block" id="installation">
+    <div class="sec-head">
+      <div>
+        <h2>So installierst du eine Android-App</h2>
+        <p>Drei Schritte, ein paar Sekunden. Die Tools kommen direkt von dieser Seite – nicht aus dem Play Store.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Herunterladen</h3><p>Tippe bei der gewünschten App auf <strong>Herunterladen</strong>. Falls Android nachfragt, bestätige das Speichern der Datei.</p></div>
+      <div class="step"><h3>Installation zulassen</h3><p>Öffne die Datei. Beim ersten Mal fragt Android, ob dein Browser Apps installieren darf – tippe auf <strong>Einstellungen</strong> und erlaube es.</p></div>
+      <div class="step"><h3>Installieren &amp; öffnen</h3><p>Tippe auf <strong>Installieren</strong> und danach auf <strong>Öffnen</strong>. Fertig – die App liegt jetzt auf deinem Startbildschirm.</p></div>
+    </div>
+    <div class="note">
+      <i>i</i>
+      <p>Android zeigt bei Apps außerhalb des Play Stores manchmal eine Sicherheitswarnung an. Lade die Apps deshalb nur von dieser Seite. Die Tools sind Android-Apps (APK) und laufen nicht auf dem iPhone – <strong>WhatsUp?</strong> funktioniert dagegen auf jedem Gerät im Browser.</p>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap"><p>© 2026 by Christoph Peter | unter Mitwirkung meines Azubis</p></div>
+  <div class="wrap">
+    <span><img src="bilder/gvb-logo.png" alt="">© 2026 GvB Institut · Götz von Berlichingen</span>
+    <span>Apps für Mitglieder</span>
+  </div>
 </footer>
 
-<dialog id="zoom"><img alt=""></dialog>
-
-<!-- =====================================================================
-     DEIN INHALT
-     ---------------------------------------------------------------------
-     Alles zwischen <div id="inhalt"> und </div> ist die Anleitung.
-     Regeln – mehr gibt es nicht:
-       • Jede Überschrift  <h2>…</h2>  startet einen neuen Schritt.
-       • Text darunter: <p>, Listen <ul>/<ol>, fett <strong>, Code <code>
-       • Bilder:  <img src="bilder/dateiname.png" alt="Beschreibung">
-       • Hinweisbox: <blockquote><p>Text</p></blockquote>
-       • Mehrere Bilder direkt hintereinander landen automatisch nebeneinander.
-     Bilder legst du in den Ordner „bilder“ neben diese index.html.
-
-     Alternativ aus Word: siehe ANLEITUNG-PFLEGE.md (Zeile WORD_DATEI im Script).
-     ===================================================================== -->
-<div id="inhalt" hidden>
-
-  <p><strong>Eins vorab: </strong> iPhone-User können die App leider nicht verwenden, da Apple 99 Dollar von mir als Entwickler verlangen würde, um überhaupt etwas anbieten zu können. </p>
-  <p>Sorry, Apple ...</p>
-  <p> </p>
-  <p>Um Christophs VIDEO-SPLITTER für ANDROID herunterzuladen, verwende diesen Link:</p>
-  <p><a class="cta" href="https://peteappleseedldk.github.io/YTsplitter.apk" target="_blank" rel="noopener">Datei herunterladen</a></p>
-
-  <h2>Installationsdatei herunterladen</h2>
-  <p>Öffne den Download-Link auf deinem Smartphone und tippe auf <strong>Herunterladen</strong>. Die Datei heißt <code>YTsplitter.apk</code> und liegt danach im Ordner <code>Downloads</code>.</p>
-  <p>Die Seite nach Aufrufen des LINKS wird ungfähr so aussehen:</p>
-  <p> </p>
-  <img src="bilder/01.svg" alt="Download-Seite im Browser">
-  <p> </p>
-  <p>Klicke auf DOWNLOAD - sofern eine Zwischenabfrage erscheint, auch hier TROTZDEM HERUNTERLADEN. Hintergrund ist, dass Android verschiedene Sicherheitsmechanismen eingebaut hat und die App scannen möchte. So soll sichergestellt werden, dass keine Viren installiert werden. Da Du mir vertraust, kannst Du dies alles durchwinken.</p>
-  <p></p>
-  
-  <h2>Installation aus fremden Quellen erlauben</h2>
-  <p>Beim ersten Öffnen fragt Android, ob dein Browser Apps installieren darf. Tippe auf <strong>Einstellungen</strong> und aktiviere den Schalter. Es kann sein, dass in Deiner Handy-Version ggf. von APP-Sperre oder ähnlichem die Rede ist. Auf jeden Fall muss dies aktiviert werden, da sonst nur Apps aus dem Playstore installiert werden können (und dafür müsste ich 25 EUR zahlen, dass ich Dir kostenlos eine App zur Verfügung stelle ...).</p>
-  <blockquote><p>Den Schalter kannst du nach der Installation wieder ausschalten.</p></blockquote>
-  <img src="bilder/02.svg" alt="Dialog Installation erlauben">
-  <img src="bilder/03.svg" alt="Schalter in den Einstellungen">
-
-  <h2>App installieren und öffnen</h2>
-  <ol>
-    <li>Öffne die heruntergeladene Datei.</li>
-    <li>Tippe auf <strong>Installieren</strong> und warte, bis der Vorgang abgeschlossen ist.</li>
-    <li>Tippe auf <strong>Öffnen</strong>.</li>
-    <p> </p>
-  </ol>
-  <img src="bilder/04.svg" alt="Installationsfortschritt">
-
-  <h2>Einrichtung abschließen</h2>
-  <p>Erlaube die angefragten Berechtigungen. Danach ist die App einsatzbereit.</p>
-  <p> </p>
-  <img src="bilder/06.svg" alt="Anmeldebildschirm">
-
-</div>
-
 <script>
-(function () {
-  "use strict";
+/* =====================================================================
+   HIER PFLEGST DU DIE APPS
+   ---------------------------------------------------------------------
+   Neue App?  Einen Block { … }, kopieren, Werte ändern, Datei in den
+   Ordner „AppPath“ legen. Mehr ist nicht nötig.
 
-  /* Optional: Word-Export laden statt des Inhalts oben.
-     Beispiel:  const WORD_DATEI = "anleitung.html";   (leer lassen = Inhalt aus dieser Seite) */
-  const WORD_DATEI = "";
+   name       Anzeigename
+   kategorie  kleines Etikett (z. B. Backup, Werkzeug)
+   text       kurze Beschreibung
+   datei      Pfad zur APK (Groß-/Kleinschreibung beachten!)
+   icon       Bildpfad wie "bilder/icon-nas.png"  (quadratisch, am besten PNG mit transparenten Ecken)
+              ohne eigenes Bild: "nas", "qr" oder "video" nutzt ein eingebautes Symbol
+   version    optional, z. B. "1.2"
 
-  const $ = (s, r = document) => r.querySelector(s);
-  const quelle = $("#inhalt");
-  const schritteBox = $("#schritte");
-  const rail = $("#rail");
-  const root = document.documentElement;
-
-  /* ---------- Word-HTML laden und aufräumen ---------- */
-  async function ladeWord(url) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(res.status);
-    const buf = await res.arrayBuffer();
-    const kopf = new TextDecoder("latin1").decode(buf.slice(0, 3000));
-    const m = kopf.match(/charset\s*=\s*["']?([\w-]+)/i);
-    let txt;
-    try { txt = new TextDecoder(m ? m[1] : "utf-8").decode(buf); }
-    catch (e) { txt = new TextDecoder("utf-8").decode(buf); }
-    const doc = new DOMParser().parseFromString(txt, "text/html");
-    return bereinige(doc.body);
+   Größe und Aktualisierungsdatum werden automatisch aus der Datei gelesen.
+   Fehlt die APK im Ordner, wird der Knopf automatisch zu „Bald verfügbar“.
+   ===================================================================== */
+const APPS = [
+  {
+    name: "NAS-Schubser",
+    kategorie: "Backup",
+    text: "Sichert die Bilderverzeichnisse deines Handys automatisch auf dein eigenes NAS im Heimnetz – ohne Cloud und ohne Abo.",
+    datei: "AppPath/NAS-Schubser.apk",
+    icon: "bilder/icon-nas.png"
+  },
+  {
+    name: "QR-Code-Generator",
+    kategorie: "Werkzeug",
+    text: "Macht aus jeder Internetadresse in Sekunden einen scharfen QR-Code – zum Teilen, Drucken oder Speichern.",
+    datei: "AppPath/QRcreator.apk",
+    icon: "bilder/icon-qr.png"
+  },
+  {
+    name: "YouTube Splitter",
+    kategorie: "Video",
+    text: "Bereitet Videos für den WhatsApp-Status vor: komprimiert sie automatisch und teilt sie in Abschnitte von z. B. 60 Sekunden – für die offizielle WhatsApp.",
+    datei: "AppPath/VideoSplitter.apk",
+    icon: "bilder/icon-video.png"
   }
+];
 
-  function bereinige(body) {
-    body.querySelectorAll("style,script,meta,link,title,xml,head").forEach(n => n.remove());
-    // Word-Fremdtags (o:p, v:shape …) auflösen, Layout-Container (div, span, font) auflösen
-    [...body.querySelectorAll("*")].forEach(el => {
-      const tag = el.tagName.toLowerCase();
-      if (tag.includes(":") || ["div", "span", "font", "section"].includes(tag)) el.replaceWith(...el.childNodes);
-    });
-    body.querySelectorAll("*").forEach(el => {
-      [...el.attributes].forEach(a => {
-        if (!["src", "href", "alt", "colspan", "rowspan"].includes(a.name)) el.removeAttribute(a.name);
-      });
-    });
-    body.querySelectorAll("p").forEach(p => {
-      if (!p.querySelector("img") && !p.textContent.replace(/\u00a0/g, "").trim()) p.remove();
-    });
-    body.normalize();
-    return body;
-  }
+/* Haupt-App WhatsUp?
+   apk    Sobald die Android-Version fertig ist, Pfad eintragen, z. B. "AppPath/WhatsUp.apk"
+          – dann wird der graue Knopf automatisch aktiv.
+   video  Vorstellungsvideo auf YouTube: den ganzen Link ODER nur die Video-ID eintragen,
+          z. B. "https://youtu.be/abc123XYZ_-"  oder  "abc123XYZ_-"
+          Solange das Feld leer ist, wird der Knopf „Vorstellungsvideo ansehen“ nicht angezeigt. */
+const WHATSUP = {
+  apk: "",
+  video: ""
+};
+/* ===================== ab hier nichts ändern ===================== */
 
-  /* ---------- Aufbau ---------- */
-  function baue(container) {
-    // Ebene wählen: eine einzige H1 = Dokumenttitel, Schritte sind dann H2
-    const h1 = container.querySelectorAll("h1").length;
-    const h2 = container.querySelectorAll("h2").length;
-    const ebene = (h2 > 0 && h1 <= 1) ? "H2" : (h1 > 0 ? "H1" : "H2");
+const ICONS = {
+  nas: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A6AB0"/><stop offset="1" stop-color="#0A2D50"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#gn)"/>
+    <path d="M48 36V16M38 25l10-10 10 10" stroke="#FFC914" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="46" width="56" height="16" rx="6" fill="#FFF4E6"/><rect x="20" y="66" width="56" height="16" rx="6" fill="#FFF4E6" opacity=".72"/>
+    <path d="M29 54h20M29 74h20" stroke="#0A2D50" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="66" cy="54" r="3" fill="#FFC914"/><circle cx="66" cy="74" r="3" fill="#0A2D50"/></svg>`,
+  qr: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDB4D"/><stop offset="1" stop-color="#F2B000"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#gq)"/>
+    <g fill="none" stroke="#0A2D50" stroke-width="5.5"><rect x="17" y="17" width="26" height="26" rx="5"/><rect x="53" y="17" width="26" height="26" rx="5"/><rect x="17" y="53" width="26" height="26" rx="5"/></g>
+    <g fill="#0A2D50"><rect x="25" y="25" width="10" height="10" rx="2"/><rect x="61" y="25" width="10" height="10" rx="2"/><rect x="25" y="61" width="10" height="10" rx="2"/>
+    <rect x="55" y="55" width="9" height="9" rx="2"/><rect x="70" y="55" width="9" height="9" rx="2"/><rect x="55" y="70" width="9" height="9" rx="2"/><rect x="70" y="70" width="9" height="9" rx="2"/></g></svg>`,
+  video: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6E6F4"/><stop offset="1" stop-color="#7DB6D4"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#gv)"/>
+    <rect x="14" y="28" width="68" height="42" rx="9" fill="#0A2D50"/>
+    <path d="M42 39v20l17-10z" fill="#FFC914"/>
+    <path d="M48 12v8M48 78v8" stroke="#0A2D50" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M48 24v2M48 72v2" stroke="#0A2D50" stroke-width="4.5" stroke-linecap="round"/></svg>`
+};
 
-    const kinder = [...container.childNodes].filter(n => !(n.nodeType === 3 && !n.textContent.trim()));
-    const intro = [];
-    const schritte = [];
-    let aktuell = null;
+const DL_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg>';
 
-    kinder.forEach(n => {
-      if (n.nodeType === 1 && n.tagName === ebene) {
-        aktuell = { titel: n.textContent.trim(), knoten: [] };
-        schritte.push(aktuell);
-      } else if (n.nodeType === 1 && n.tagName === "H1" && ebene === "H2") {
-        const t = n.textContent.trim();
-        if (t) $("#titel").textContent = t;
-      } else if (aktuell) {
-        aktuell.knoten.push(n);
-      } else {
-        intro.push(n);
-      }
-    });
+function baueKarte(app) {
+  const art = document.createElement("article");
+  art.className = "app";
 
-    schritteBox.replaceChildren();
-    rail.replaceChildren();
+  const ico = app.icon && /[./]/.test(app.icon)
+    ? `<img src="${app.icon}" alt="" loading="lazy">`
+    : (ICONS[app.icon] || ICONS.nas);
 
-    if (intro.length && intro.some(n => n.textContent.trim() || (n.querySelector && n.querySelector("img")))) {
-      const c = el("section", "card intro");
-      const b = el("div", "body");
-      intro.forEach(n => b.append(n));
-      c.append(b);
-      verbessere(b);
-      schritteBox.append(c);
+  const istBild = !!(app.icon && /[./]/.test(app.icon));
+  art.innerHTML = `
+    <div class="app-top">
+      <div class="ico${istBild ? " img" : ""}">${ico}</div>
+      <div><h3></h3><div class="dev">GvB Institut</div></div>
+    </div>
+    <ul class="chips"><li>Android</li><li class="kat"></li><li>Kostenlos</li></ul>
+    <p class="text"></p>
+    <div class="meta"></div>
+    <a class="btn" download>${DL_ICON}<span>Herunterladen</span></a>`;
+
+  art.querySelector("h3").textContent = app.name;
+  art.querySelector(".kat").textContent = app.kategorie || "App";
+  art.querySelector(".text").textContent = app.text || "";
+  const btn = art.querySelector(".btn");
+  btn.href = app.datei;
+  btn.setAttribute("aria-label", app.name + " herunterladen");
+  const meta = art.querySelector(".meta");
+  meta.textContent = app.version ? "Version " + app.version : "";
+
+  // Größe & Datum aus der Datei lesen; fehlt sie (404), Knopf deaktivieren
+  fetch(app.datei, { method: "HEAD" }).then(r => {
+    if (r.status === 404) {
+      btn.removeAttribute("href"); btn.removeAttribute("download");
+      btn.setAttribute("aria-disabled", "true");
+      btn.innerHTML = "<span>Bald verfügbar</span>";
+      return;
     }
+    if (!r.ok) return;
+    const teile = [];
+    if (app.version) teile.push("Version " + app.version);
+    const len = parseInt(r.headers.get("content-length") || "0", 10);
+    if (len) teile.push((len / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " MB");
+    const lm = r.headers.get("last-modified");
+    if (lm) teile.push("Stand " + new Date(lm).toLocaleDateString("de-DE"));
+    meta.textContent = teile.join(" · ");
+  }).catch(() => {});
 
-    schritte.forEach((s, i) => {
-      const nr = i + 1;
-      const art = el("article", "card step");
-      art.id = "schritt-" + nr;
-      art.dataset.key = s.titel;
+  return art;
+}
 
-      const kopf = el("header", "step-head");
-      const num = el("span", "num"); num.textContent = nr;
-      const h = el("h2"); h.textContent = s.titel;
-      kopf.append(num, h);
+const grid = document.getElementById("tool-grid");
+APPS.forEach(a => grid.append(baueKarte(a)));
 
-      const body = el("div", "body");
-      s.knoten.forEach(n => body.append(n));
-      verbessere(body);
+if (WHATSUP.video && WHATSUP.video.trim()) {
+  let v = WHATSUP.video.trim();
+  if (!/^https?:\/\//i.test(v)) v = "https://www.youtube.com/watch?v=" + encodeURIComponent(v);
+  const vb = document.getElementById("whatsup-video");
+  vb.href = v; vb.hidden = false;
+}
 
-      const fuss = el("div", "foot-step");
-      const btn = el("button", "done");
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", "false");
-      btn.innerHTML = '<span class="box"></span><span>Schritt erledigt</span>';
-      fuss.append(btn);
-
-      art.append(kopf, body, fuss);
-      schritteBox.append(art);
-
-      const li = el("li");
-      const a = el("a"); a.href = "#schritt-" + nr;
-      a.innerHTML = '<span class="d">' + nr + '</span><span class="t"></span>';
-      $(".t", a).textContent = s.titel;
-      li.append(a); rail.append(li);
-
-      btn.addEventListener("click", () => {
-        const an = btn.getAttribute("aria-pressed") !== "true";
-        setzeErledigt(art, an);
-        speichere();
-        aktualisiere();
-        if (an) {
-          const next = art.nextElementSibling;
-          if (next && next.classList.contains("step")) next.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
-
-    const fertig = el("section", "finish");
-    fertig.id = "fertig";
-    fertig.innerHTML = "<h2>Geschafft.</h2><p>Alle Schritte sind erledigt – die App ist einsatzbereit.</p>";
-    schritteBox.append(fertig);
-
-    $("#gesamt").textContent = schritte.length;
-    lade();
-    aktualisiere();
-    beobachte();
-  }
-
-  function el(tag, cls) { const e = document.createElement(tag); if (cls) e.className = cls; return e; }
-
-  /* Bilder in Rahmen setzen, mehrere nebeneinander gruppieren, Überschriften-Nachzügler h3 lassen */
-  function verbessere(body) {
-    body.querySelectorAll("img").forEach(img => {
-      img.loading = "lazy";
-      img.removeAttribute("width"); img.removeAttribute("height");
-      const fig = el("figure", "shot");
-      const p = img.parentElement;
-      const nurBild = p && p.tagName === "P" && p.textContent.trim() === "" && p.querySelectorAll("img").length === 1;
-      (nurBild ? p : img).replaceWith(fig);
-      fig.append(img);
-      img.addEventListener("click", () => zoom(img));
-    });
-    // direkt aufeinanderfolgende Bilder → eine Reihe
-    let kind = body.firstElementChild;
-    while (kind) {
-      if (kind.classList && kind.classList.contains("shot")) {
-        const gruppe = [kind];
-        let n = kind.nextElementSibling;
-        while (n && n.classList.contains("shot")) { gruppe.push(n); n = n.nextElementSibling; }
-        if (gruppe.length > 1) {
-          const reihe = el("div", "shots");
-          kind.before(reihe);
-          gruppe.forEach(g => reihe.append(g));
-        }
-        kind = n;
-      } else kind = kind.nextElementSibling;
-    }
-  }
-
-  /* ---------- Fortschritt (bleibt im Browser gespeichert) ---------- */
-  const KEY = "petronyx-anleitung-erledigt";
-  function setzeErledigt(art, an) {
-    art.classList.toggle("is-done", an);
-    $(".done", art).setAttribute("aria-pressed", an ? "true" : "false");
-    const i = [...document.querySelectorAll(".step")].indexOf(art);
-    const a = rail.children[i] && rail.children[i].firstElementChild;
-    if (a) a.classList.toggle("ok", an);
-  }
-  function speichere() {
-    try {
-      const arr = [...document.querySelectorAll(".step.is-done")].map(s => s.dataset.key);
-      localStorage.setItem(KEY, JSON.stringify(arr));
-    } catch (e) {}
-  }
-  function lade() {
-    try {
-      const arr = JSON.parse(localStorage.getItem(KEY) || "[]");
-      document.querySelectorAll(".step").forEach(s => { if (arr.includes(s.dataset.key)) setzeErledigt(s, true); });
-    } catch (e) {}
-  }
-  function aktualisiere() {
-    const alle = document.querySelectorAll(".step").length;
-    const fertig = document.querySelectorAll(".step.is-done").length;
-    const p = alle ? Math.round(fertig / alle * 100) : 0;
-    root.style.setProperty("--p", p);
-    $("#zahl").textContent = fertig;
-    $("#fertig").classList.toggle("show", alle > 0 && fertig === alle);
-  }
-
-  /* ---------- Aktiven Schritt in der Leiste markieren ---------- */
-  let obs;
-  function beobachte() {
-    if (obs) obs.disconnect();
-    if (!("IntersectionObserver" in window)) return;
-    obs = new IntersectionObserver(es => {
-      es.forEach(e => {
-        if (!e.isIntersecting) return;
-        const i = [...document.querySelectorAll(".step")].indexOf(e.target);
-        [...rail.querySelectorAll("a")].forEach((a, k) => a.classList.toggle("on", k === i));
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    document.querySelectorAll(".step").forEach(s => obs.observe(s));
-  }
-
-  /* ---------- Bild vergrößern ---------- */
-  const dlg = $("#zoom");
-  function zoom(img) {
-    const z = $("img", dlg);
-    z.src = img.currentSrc || img.src; z.alt = img.alt || "";
-    if (dlg.showModal) dlg.showModal();
-  }
-  dlg.addEventListener("click", () => dlg.close());
-
-  /* ---------- Start ---------- */
-  (async function start() {
-    let container = quelle;
-    if (WORD_DATEI) {
-      try { container = await ladeWord(WORD_DATEI); }
-      catch (e) { console.warn("Word-Datei konnte nicht geladen werden – nutze Inhalt der Seite.", e); }
-    }
-    baue(container);
-    quelle.remove();
-  })();
-})();
+if (WHATSUP.apk) {
+  const b = document.getElementById("whatsup-apk");
+  b.href = WHATSUP.apk; b.setAttribute("download", "");
+  b.removeAttribute("aria-disabled");
+  b.textContent = "Für Android herunterladen";
+}
 </script>
 </body>
 </html>
