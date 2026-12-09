@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06182B">
+<title>GvB Apps – WhatsUp? und Tools für Mitglieder</title>
+<meta name="description" content="Der App-Bereich des GvB Instituts: WhatsUp? öffnen und Vereins-Tools als Android-App herunterladen.">
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06182B; --panel:#0C2641; --panel2:#11304F; --line:#1B4468; --line2:#265a86;
+  --text:#EEF4FA; --muted:#90AAC4;
+  --y:#FFC914; --y2:#FFE07A; --navy:#0B3D66; --cream:#FFF4E6; --sky:#A9D6E8;
+  --head:'Sora','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; scroll-padding-top:90px}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--body); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(800px 520px at 85% -8%, rgba(255,201,20,.13), transparent 70%),
+    radial-gradient(900px 600px at -10% 10%, rgba(40,120,200,.22), transparent 70%),
+    radial-gradient(700px 500px at 50% 110%, rgba(40,120,200,.14), transparent 70%);
+}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--y); outline-offset:3px; border-radius:12px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+/* ---------- Kopfleiste ---------- */
+.bar{
+  position:sticky; top:14px; z-index:20; margin:14px auto 0; max-width:1072px; width:calc(100% - 32px);
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:8px 10px 8px 12px; border-radius:999px;
+  background:rgba(8,28,50,.78); border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+.brand img{width:40px; height:40px; border-radius:50%; display:block; background:#fff}
+.brand b{font-family:var(--head); font-weight:700; font-size:16px; letter-spacing:.01em; line-height:1.1}
+.brand small{display:block; font-family:var(--body); font-weight:400; font-size:12px; color:var(--muted); letter-spacing:.02em}
+.nav{display:flex; gap:4px}
+.nav a{padding:8px 16px; border-radius:999px; text-decoration:none; font-size:15px; font-weight:500; color:var(--muted); transition:background .15s,color .15s}
+.nav a:hover{background:var(--panel2); color:var(--text)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 26px; border-radius:999px;
+  font:600 16px var(--body); text-decoration:none; cursor:pointer; border:1.5px solid transparent;
+  background:var(--y); color:#0A2236; transition:transform .16s ease, box-shadow .16s ease, background .16s;
+  box-shadow:0 10px 30px -12px rgba(255,201,20,.7);
+}
+.btn:hover{transform:translateY(-2px); background:var(--y2); box-shadow:0 16px 34px -12px rgba(255,201,20,.85)}
+.btn svg{width:18px; height:18px; flex:none}
+.btn.ghost{background:transparent; color:var(--text); border-color:var(--line2); box-shadow:none}
+.btn.ghost:hover{background:var(--panel2); transform:translateY(-2px)}
+.btn[aria-disabled="true"]{
+  background:transparent; color:var(--muted); border-color:var(--line); box-shadow:none; cursor:not-allowed; pointer-events:none;
+}
+
+/* ---------- Hero (WhatsUp?) ---------- */
+.hero{padding-top:44px; padding-bottom:30px}
+.feature{
+  position:relative; overflow:hidden; border-radius:40px; border:1px solid var(--line);
+  background:
+    radial-gradient(520px 340px at 88% 40%, rgba(255,201,20,.16), transparent 70%),
+    linear-gradient(135deg, #0D2C4B 0%, #0A2038 60%, #08192E 100%);
+  display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center; padding:52px 52px 44px;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 10px; border-radius:999px;
+  background:rgba(255,201,20,.12); border:1px solid rgba(255,201,20,.35); color:var(--y2); font-size:13.5px; font-weight:600; letter-spacing:.04em;
+}
+.eyebrow svg{width:15px; height:15px}
+.title-row{display:flex; align-items:center; gap:24px; margin-top:26px}
+.title-row img{width:128px; height:128px; border-radius:30px; flex:none; box-shadow:0 18px 50px -14px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06)}
+.title-row h1{font-family:var(--head); font-weight:800; font-size:clamp(2.4rem,5.4vw,3.8rem); line-height:1; letter-spacing:-.02em}
+.title-row p{margin-top:8px; color:var(--muted); font-size:1.05rem}
+.desc{margin-top:26px; max-width:48ch; font-size:1.1rem; color:#C8D9EA}
+.actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.facts-row{
+  display:flex; margin-top:34px; max-width:520px; border:1px solid var(--line); border-radius:22px; background:rgba(6,24,43,.45);
+}
+.facts-row div{flex:1; padding:12px 14px; text-align:center; border-left:1px solid var(--line)}
+.facts-row div:first-child{border-left:0}
+.facts-row small{display:block; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.facts-row b{display:block; margin-top:2px; font-family:var(--head); font-size:15px; font-weight:600}
+.tip{margin-top:22px; font-size:14.5px; color:var(--muted); max-width:56ch}
+.tip b{color:var(--cream); font-weight:600}
+
+/* Telefon */
+.phone-wrap{position:relative; display:flex; justify-content:center; align-items:center; min-height:420px}
+.ring{position:absolute; border-radius:50%; border:1px solid rgba(255,201,20,.25)}
+.ring.r1{width:340px; height:340px}
+.ring.r2{width:440px; height:440px; border-color:rgba(169,214,232,.14)}
+.phone{
+  position:relative; width:218px; aspect-ratio:9/18.6; border-radius:38px; padding:9px;
+  background:#050d17; border:1.5px solid #27567f; box-shadow:0 40px 80px -20px rgba(0,0,0,.8), 0 0 70px -10px rgba(255,201,20,.28);
+  transform:rotate(5deg); animation:float 7s ease-in-out infinite;
+}
+.screen{
+  width:100%; height:100%; border-radius:30px; overflow:hidden; position:relative; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 38%, #165a93, #0A2F52 70%);
+}
+.screen::before{content:""; position:absolute; top:10px; width:64px; height:18px; border-radius:12px; background:#050d17}
+.screen img{width:70%; border-radius:24px; box-shadow:0 16px 40px -10px rgba(0,0,0,.6)}
+@keyframes float{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-12px)}}
+
+/* ---------- Abschnitte ---------- */
+section.block{padding-top:62px}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:26px}
+.sec-head h2{font-family:var(--head); font-weight:700; font-size:clamp(1.6rem,3.2vw,2.1rem); letter-spacing:-.01em; line-height:1.15}
+.sec-head p{color:var(--muted); margin-top:6px; max-width:52ch}
+
+/* App-Karten */
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+.app{
+  display:flex; flex-direction:column; padding:26px; border-radius:30px; background:var(--panel); border:1px solid var(--line);
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.app:hover{transform:translateY(-4px); border-color:var(--line2); box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.app-top{display:flex; align-items:center; gap:16px}
+.ico{width:76px; height:76px; flex:none; border-radius:21px; overflow:hidden; box-shadow:0 10px 26px -10px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06)}
+.ico svg,.ico img{display:block; width:100%; height:100%}
+.ico.img{overflow:visible; border-radius:0; box-shadow:none}
+.ico.img img{object-fit:contain; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.app h3{font-family:var(--head); font-weight:700; font-size:1.25rem; line-height:1.2}
+.app .dev{font-size:14px; color:var(--muted); margin-top:2px}
+.chips{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.chips li{padding:4px 12px; border-radius:999px; font-size:13px; font-weight:500; background:var(--panel2); border:1px solid var(--line); color:#C8D9EA}
+.app p.text{margin-top:16px; color:#C8D9EA; font-size:16px; flex:1}
+.app .meta{margin-top:18px; font-size:13.5px; color:var(--muted); min-height:1.5em}
+.app .btn{margin-top:14px; width:100%}
+
+/* Installation */
+.steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; counter-reset:s}
+.step{position:relative; padding:26px 26px 26px; border-radius:28px; background:var(--panel); border:1px solid var(--line); counter-increment:s}
+.step::before{
+  content:counter(s); display:grid; place-items:center; width:42px; height:42px; border-radius:50%; margin-bottom:14px;
+  background:var(--y); color:#0A2236; font-family:var(--head); font-weight:700; font-size:18px;
+}
+.step h3{font-family:var(--head); font-weight:600; font-size:1.1rem; margin-bottom:6px}
+.step p{color:#C8D9EA; font-size:15.5px}
+.note{
+  margin-top:20px; display:flex; gap:16px; align-items:flex-start; padding:20px 24px; border-radius:26px;
+  background:rgba(169,214,232,.07); border:1px solid rgba(169,214,232,.25); color:#D5E6F3; font-size:15.5px;
+}
+.note i{flex:none; width:30px; height:30px; border-radius:50%; background:var(--sky); color:#0A2236; display:grid; place-items:center; font:700 16px var(--head); font-style:normal}
+
+footer{margin-top:70px; padding:34px 0 52px; color:var(--muted); font-size:14px}
+footer .wrap{border-top:1px solid var(--line); padding-top:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px}
+footer img{width:30px; height:30px; border-radius:50%; vertical-align:middle; margin-right:10px; background:#fff}
+
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .feature{grid-template-columns:minmax(0,1fr); padding:34px 24px 30px; border-radius:32px; gap:0}
+  .feature>div{min-width:0}
+  .phone-wrap{order:-1; min-height:330px; margin-bottom:-10px}
+  .ring.r1{width:270px; height:270px} .ring.r2{width:350px; height:350px}
+  .phone{width:176px}
+  .title-row{gap:16px}
+  .title-row img{width:92px; height:92px; border-radius:23px}
+  .nav a{padding:8px 11px; font-size:14px}
+}
+@media (max-width:560px){
+  .nav a:nth-child(3){display:none}
+  .brand small{display:none}
+  .actions .btn{width:100%}
+  .wrap{padding:0 16px}
+  .feature{padding:30px 20px 26px}
+  .facts-row div{padding:10px 4px; min-width:0}
+  .facts-row small{font-size:10.5px; letter-spacing:.05em}
+  .facts-row b{font-size:13px}
+  .title-row img{width:84px; height:84px; border-radius:21px}
+  .title-row h1{font-size:2.3rem}
+}
+@media (max-width:360px){
+  .title-row{gap:12px}
+  .title-row img{width:72px; height:72px; border-radius:18px}
+  .title-row h1{font-size:2rem}
+  .btn{padding:13px 18px; font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .phone{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ====================== KOPFLEISTE ====================== -->
+<nav class="bar" aria-label="Hauptnavigation">
+  <a class="brand" href="#top">
+    <img src="bilder/gvb-logo.png" alt="GvB Institut – Logo">
+    <span><b>GvB Apps</b><small>Götz von Berlichingen</small></span>
+  </a>
+  <div class="nav">
+    <a href="#whatsup">WhatsUp?</a>
+    <a href="#tools">Tools</a>
+    <a href="#installation">Installation</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ====================== HAUPT-APP: WhatsUp? ====================== -->
+  <section class="wrap hero" id="whatsup">
+    <div class="feature">
+      <div>
+        <span class="eyebrow">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>
+          App des Vereins
+        </span>
+
+        <div class="title-row">
+          <img src="bilder/whatsup-icon.png" alt="WhatsUp? – App-Symbol" width="128" height="128">
+          <div>
+            <h1>WhatsUp?</h1>
+            <p>Die Vereins-App des GvB Instituts</p>
+          </div>
+        </div>
+
+        <!-- Text hier nach Wunsch ändern -->
+        <p class="desc">Die Vereins-App für alle Mitglieder – direkt im Browser, ohne Installation und ohne Download. Einfach öffnen und loslegen.</p>
+
+        <div class="actions">
+          <a class="btn" id="whatsup-open" href="https://petronyx.synology.me/WhatsUp" target="_blank" rel="noopener">
+            WhatsUp? öffnen
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg>
+          </a>
+          <!-- Vorstellungsvideo: erscheint automatisch, sobald unten im Script bei WHATSUP.video ein YouTube-Link steht -->
+          <a class="btn ghost" id="whatsup-video" href="#" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11a.8.8 0 0 0 1.2.7l8.6-5.5a.8.8 0 0 0 0-1.4L8.2 3.8A.8.8 0 0 0 7 4.5z"/></svg>
+            Vorstellungsvideo ansehen
+          </a>
+          <a class="btn ghost" id="whatsup-apk" href="#" aria-disabled="true">Android-App · bald verfügbar</a>
+        </div>
+
+        <div class="facts-row">
+          <div><small>Preis</small><b>Kostenlos</b></div>
+          <div><small>Läuft als</small><b>Web-App</b></div>
+          <div><small>Für</small><b>Mitglieder</b></div>
+        </div>
+
+        <p class="tip"><b>Tipp:</b> Im Browser-Menü <b>„Zum Startbildschirm hinzufügen“</b> wählen – dann startet WhatsUp? wie eine richtige App, auch auf dem iPhone.</p>
+      </div>
+
+      <div class="phone-wrap" aria-hidden="true">
+        <span class="ring r2"></span><span class="ring r1"></span>
+        <div class="phone"><div class="screen"><img src="bilder/whatsup-icon.png" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== TOOLS (werden per Script aus der Liste unten gebaut) ====================== -->
+  <section class="wrap block" id="tools">
+    <div class="sec-head">
+      <div>
+        <h2>Tools für Mitglieder</h2>
+        <p>Kleine Helfer für den Alltag – als Android-App direkt zum Herunterladen.</p>
+      </div>
+    </div>
+    <div class="grid" id="tool-grid"></div>
+  </section>
+
+  <!-- ====================== INSTALLATION ====================== -->
+  <section class="wrap block" id="installation">
+    <div class="sec-head">
+      <div>
+        <h2>So installierst du eine Android-App</h2>
+        <p>Drei Schritte, ein paar Sekunden. Die Tools kommen direkt von dieser Seite – nicht aus dem Play Store.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Herunterladen</h3><p>Tippe bei der gewünschten App auf <strong>Herunterladen</strong>. Falls Android nachfragt, bestätige das Speichern der Datei.</p></div>
+      <div class="step"><h3>Installation zulassen</h3><p>Öffne die Datei. Beim ersten Mal fragt Android, ob dein Browser Apps installieren darf – tippe auf <strong>Einstellungen</strong> und erlaube es.</p></div>
+      <div class="step"><h3>Installieren &amp; öffnen</h3><p>Tippe auf <strong>Installieren</strong> und danach auf <strong>Öffnen</strong>. Fertig – die App liegt jetzt auf deinem Startbildschirm.</p></div>
+    </div>
+    <div class="note">
+      <i>i</i>
+      <p>Android zeigt bei Apps außerhalb des Play Stores manchmal eine Sicherheitswarnung an. Lade die Apps deshalb nur von dieser Seite. Die Tools sind Android-Apps (APK) und laufen nicht auf dem iPhone – <strong>WhatsUp?</strong> funktioniert dagegen auf jedem Gerät im Browser.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><img src="bilder/gvb-logo.png" alt="">© 2026 GvB Institut · Götz von Berlichingen</span>
+    <span>Apps für Mitglieder</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   HIER PFLEGST DU DIE APPS
+   ---------------------------------------------------------------------
+   Neue App?  Einen Block { … }, kopieren, Werte ändern, Datei in den
+   Ordner „AppPath“ legen. Mehr ist nicht nötig.
+
+   name       Anzeigename
+   kategorie  kleines Etikett (z. B. Backup, Werkzeug)
+   text       kurze Beschreibung
+   datei      Pfad zur APK (Groß-/Kleinschreibung beachten!)
+   icon       Bildpfad wie "bilder/icon-nas.png"  (quadratisch, am besten PNG mit transparenten Ecken)
+              ohne eigenes Bild: "nas", "qr" oder "video" nutzt ein eingebautes Symbol
+   version    optional, z. B. "1.2"
+
+   Größe und Aktualisierungsdatum werden automatisch aus der Datei gelesen.
+   Fehlt die APK im Ordner, wird der Knopf automatisch zu „Bald verfügbar“.
+   ===================================================================== */
+const APPS = [
+  {
+    name: "NAS-Schubser",
+    kategorie: "Backup",
+    text: "Sichert die Bilderverzeichnisse deines Handys automatisch auf dein eigenes NAS im Heimnetz – ohne Cloud und ohne Abo.",
+    datei: "AppPath/NAS-Schubser.apk",
+    icon: "bilder/icon-nas.png"
+  },
+  {
+    name: "QR-Code-Generator",
+    kategorie: "Werkzeug",
+    text: "Macht aus jeder Internetadresse in Sekunden einen scharfen QR-Code – zum Teilen, Drucken oder Speichern.",
+    datei: "AppPath/QRcreator.apk",
+    icon: "bilder/icon-qr.png"
+  },
+  {
+    name: "YouTube Splitter",
+    kategorie: "Video",
+    text: "Bereitet Videos für den WhatsApp-Status vor: komprimiert sie automatisch und teilt sie in Abschnitte von z. B. 60 Sekunden – für die offizielle WhatsApp.",
+    datei: "AppPath/VideoSplitter.apk",
+    icon: "bilder/icon-video.png"
+  }
+];
+
+/* Haupt-App WhatsUp?
+   apk    Sobald die Android-Version fertig ist, Pfad eintragen, z. B. "AppPath/WhatsUp.apk"
+          – dann wird der graue Knopf automatisch aktiv.
+   video  Vorstellungsvideo auf YouTube: den ganzen Link ODER nur die Video-ID eintragen,
+          z. B. "https://youtu.be/abc123XYZ_-"  oder  "abc123XYZ_-"
+          Solange das Feld leer ist, wird der Knopf „Vorstellungsvideo ansehen“ nicht angezeigt. */
+const WHATSUP = {
+  apk: "drecksach.apk",
+  video: "https://youtu.be/RJw90j_N0Ls?si=jfVOxk8t8VBSj1nb"
+};
+/* ===================== ab hier nichts ändern ===================== */
+
+const ICONS = {
+  nas: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A6AB0"/><stop offset="1" stop-color="#0A2D50"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#gn)"/>
+    <path d="M48 36V16M38 25l10-10 10 10" stroke="#FFC914" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="20" y="46" width="56" height="16" rx="6" fill="#FFF4E6"/><rect x="20" y="66" width="56" height="16" rx="6" fill="#FFF4E6" opacity=".72"/>
+    <path d="M29 54h20M29 74h20" stroke="#0A2D50" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="66" cy="54" r="3" fill="#FFC914"/><circle cx="66" cy="74" r="3" fill="#0A2D50"/></svg>`,
+  qr: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDB4D"/><stop offset="1" stop-color="#F2B000"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#gq)"/>
+    <g fill="none" stroke="#0A2D50" stroke-width="5.5"><rect x="17" y="17" width="26" height="26" rx="5"/><rect x="53" y="17" width="26" height="26" rx="5"/><rect x="17" y="53" width="26" height="26" rx="5"/></g>
+    <g fill="#0A2D50"><rect x="25" y="25" width="10" height="10" rx="2"/><rect x="61" y="25" width="10" height="10" rx="2"/><rect x="25" y="61" width="10" height="10" rx="2"/>
+    <rect x="55" y="55" width="9" height="9" rx="2"/><rect x="70" y="55" width="9" height="9" rx="2"/><rect x="55" y="70" width="9" height="9" rx="2"/><rect x="70" y="70" width="9" height="9" rx="2"/></g></svg>`,
+  video: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6E6F4"/><stop offset="1" stop-color="#7DB6D4"/></linearGradient></defs>
+    <rect width="96" height="96" fill="url(#gv)"/>
+    <rect x="14" y="28" width="68" height="42" rx="9" fill="#0A2D50"/>
+    <path d="M42 39v20l17-10z" fill="#FFC914"/>
+    <path d="M48 12v8M48 78v8" stroke="#0A2D50" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M48 24v2M48 72v2" stroke="#0A2D50" stroke-width="4.5" stroke-linecap="round"/></svg>`
+};
+
+const DL_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg>';
+
+function baueKarte(app) {
+  const art = document.createElement("article");
+  art.className = "app";
+
+  const ico = app.icon && /[./]/.test(app.icon)
+    ? `<img src="${app.icon}" alt="" loading="lazy">`
+    : (ICONS[app.icon] || ICONS.nas);
+
+  const istBild = !!(app.icon && /[./]/.test(app.icon));
+  art.innerHTML = `
+    <div class="app-top">
+      <div class="ico${istBild ? " img" : ""}">${ico}</div>
+      <div><h3></h3><div class="dev">GvB Institut</div></div>
+    </div>
+    <ul class="chips"><li>Android</li><li class="kat"></li><li>Kostenlos</li></ul>
+    <p class="text"></p>
+    <div class="meta"></div>
+    <a class="btn" download>${DL_ICON}<span>Herunterladen</span></a>`;
+
+  art.querySelector("h3").textContent = app.name;
+  art.querySelector(".kat").textContent = app.kategorie || "App";
+  art.querySelector(".text").textContent = app.text || "";
+  const btn = art.querySelector(".btn");
+  btn.href = app.datei;
+  btn.setAttribute("aria-label", app.name + " herunterladen");
+  const meta = art.querySelector(".meta");
+  meta.textContent = app.version ? "Version " + app.version : "";
+
+  // Größe & Datum aus der Datei lesen; fehlt sie (404), Knopf deaktivieren
+  fetch(app.datei, { method: "HEAD" }).then(r => {
+    if (r.status === 404) {
+      btn.removeAttribute("href"); btn.removeAttribute("download");
+      btn.setAttribute("aria-disabled", "true");
+      btn.innerHTML = "<span>Bald verfügbar</span>";
+      return;
+    }
+    if (!r.ok) return;
+    const teile = [];
+    if (app.version) teile.push("Version " + app.version);
+    const len = parseInt(r.headers.get("content-length") || "0", 10);
+    if (len) teile.push((len / 1048576).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " MB");
+    const lm = r.headers.get("last-modified");
+    if (lm) teile.push("Stand " + new Date(lm).toLocaleDateString("de-DE"));
+    meta.textContent = teile.join(" · ");
+  }).catch(() => {});
+
+  return art;
+}
+
+const grid = document.getElementById("tool-grid");
+APPS.forEach(a => grid.append(baueKarte(a)));
+
+if (WHATSUP.video && WHATSUP.video.trim()) {
+  let v = WHATSUP.video.trim();
+  if (!/^https?:\/\//i.test(v)) v = "https://www.youtube.com/watch?v=" + encodeURIComponent(v);
+  const vb = document.getElementById("whatsup-video");
+  vb.href = v; vb.hidden = false;
+}
+
+if (WHATSUP.apk) {
+  const b = document.getElementById("whatsup-apk");
+  b.href = WHATSUP.apk; b.setAttribute("download", "");
+  b.removeAttribute("aria-disabled");
+  b.textContent = "Für Android herunterladen";
+}
+</script>
+</body>
+</html>
