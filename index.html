@@ -179,7 +179,13 @@ footer img{width:30px; height:30px; border-radius:50%; vertical-align:middle; ma
   .actions .btn{width:100%}
   .wrap{padding:0 16px}
   .feature{padding:28px 18px}
-  .title-row{flex-direction:column; align-items:flex-start}
+  .title-row{flex-direction:row; align-items:center; gap:14px}
+  .title-row img{width:76px; height:76px; border-radius:19px}
+  .title-copy{min-width:0}
+  .title-copy .eyebrow{font-size:12px; padding:5px 10px 5px 8px; gap:6px; margin-bottom:10px}
+  .title-copy .eyebrow svg{width:13px; height:13px}
+  .title-copy h1{font-size:clamp(2rem,8vw,2.8rem)}
+  .title-copy p{font-size:.92rem; line-height:1.3}
   .facts-row div{min-width:0; padding:10px 6px}
   .facts-row small{letter-spacing:.03em; font-size:10.5px}
   .facts-row b{font-size:13.5px}
@@ -212,14 +218,13 @@ footer img{width:30px; height:30px; border-radius:50%; vertical-align:middle; ma
   <section class="wrap hero" id="whatsup">
     <div class="feature">
       <div>
-        <span class="eyebrow">
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>
-          App des Vereins
-        </span>
-
         <div class="title-row">
           <img src="bilder/whatsup-icon.png" alt="WhatsUp? – App-Symbol" width="128" height="128">
-          <div>
+          <div class="title-copy">
+            <span class="eyebrow">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>
+              App des Vereins
+            </span>
             <h1>WhatsUp?</h1>
             <p>Die Vereins-App des GvB Instituts</p>
           </div>
