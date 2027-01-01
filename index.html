@@ -124,7 +124,7 @@ section.block{padding-top:62px}
 .sec-head p{color:var(--muted); margin-top:6px; max-width:52ch}
 
 /* App-Karten */
-.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:20px}
 .app{
   display:flex; flex-direction:column; padding:26px; border-radius:30px; background:var(--panel); border:1px solid var(--line);
   transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
@@ -164,7 +164,8 @@ footer img{width:30px; height:30px; border-radius:50%; vertical-align:middle; ma
 
 @media (max-width:900px){
   body{font-size:16.5px}
-  .feature{grid-template-columns:1fr; padding:34px 24px 30px; border-radius:32px; gap:0}
+  .feature{grid-template-columns:minmax(0,1fr); padding:34px 24px 30px; border-radius:32px; gap:0}
+  .feature>div{min-width:0}
   .phone-wrap{order:-1; min-height:330px; margin-bottom:-10px}
   .ring.r1{width:270px; height:270px} .ring.r2{width:350px; height:350px}
   .phone{width:176px}
@@ -175,9 +176,13 @@ footer img{width:30px; height:30px; border-radius:50%; vertical-align:middle; ma
 @media (max-width:560px){
   .nav a:nth-child(3){display:none}
   .brand small{display:none}
-  .facts-row b{font-size:13.5px}
   .actions .btn{width:100%}
   .wrap{padding:0 16px}
+  .feature{padding:28px 18px}
+  .title-row{flex-direction:column; align-items:flex-start}
+  .facts-row div{min-width:0; padding:10px 6px}
+  .facts-row small{letter-spacing:.03em; font-size:10.5px}
+  .facts-row b{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .phone{animation:none}
